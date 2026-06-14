@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "verify:citations": "node scripts/verify-citations.mjs",
+    "check": "npm run verify:citations && npm run lint && npm run build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "playwright test",

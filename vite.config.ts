@@ -28,10 +28,11 @@ export default defineConfig({
   build: {
     // Safer on CDNs; avoids overly modern syntax surprises in some browsers.
     target: 'es2020',
-    rollupOptions: {
+    // Vite 8: `rollupOptions` → `rolldownOptions`. Single bundle replaces deprecated Rollup
+    // `output.inlineDynamicImports` with Rolldown `output.codeSplitting: false`.
+    rolldownOptions: {
       output: {
-        // Single app bundle: no extra /assets/* chunk requests (avoids stale index after deploys).
-        inlineDynamicImports: true,
+        codeSplitting: false,
       },
     },
   },

@@ -26,8 +26,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // Always start our preview. Reusing 4173 is unsafe: another process can be listening and pass the URL check.
-    command: `npm run build && npx vite preview --host 127.0.0.1 --port ${previewPort} --strictPort`,
+    // Local: build + preview so a fresh `dist` always exists. CI: `dist` is produced by `npm run check` / `build` first.
+    command: process.env.CI
+      ? `npx vite preview --host 127.0.0.1 --port ${previewPort} --strictPort`
+      : `npm run build && npx vite preview --host 127.0.0.1 --port ${previewPort} --strictPort`,
     url: baseURL,
     timeout: 120_000,
     reuseExistingServer: false,
