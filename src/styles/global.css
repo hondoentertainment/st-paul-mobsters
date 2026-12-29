@@ -15,8 +15,9 @@
   --header-height: 4rem;
 }
 
-html {
-  scroll-padding-top: calc(var(--header-height) + 1rem);
+/* Linked entries stop below the sticky header. Not scroll-padding, which also moves the page on focus. */
+main [id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 *,
