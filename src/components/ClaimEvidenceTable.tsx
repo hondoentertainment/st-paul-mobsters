@@ -22,9 +22,9 @@ export function ClaimEvidenceTable({ rows, caption }: ClaimEvidenceTableProps) {
         <tbody>
           {rows.map((row, i) => (
             <tr key={i}>
-              <td>{row.claim}</td>
-              <td>{row.strengthLabel}</td>
-              <td>
+              <td data-label="Claim">{row.claim}</td>
+              <td data-label="Evidence">{row.strengthLabel}</td>
+              <td data-label="Sources">
                 <ul className="claim-evidence-table__ids">
                   {row.citationIds.map((id) => (
                     <li key={id}>
@@ -35,7 +35,7 @@ export function ClaimEvidenceTable({ rows, caption }: ClaimEvidenceTableProps) {
                   ))}
                 </ul>
               </td>
-              <td>{row.whatWouldFalsify}</td>
+              <td data-label="What would change our mind">{row.whatWouldFalsify}</td>
             </tr>
           ))}
         </tbody>

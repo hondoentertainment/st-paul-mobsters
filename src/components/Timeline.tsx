@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { CITATIONS } from '../content/citationsRegistry'
 import type { TimelineEntry, TimelineEvidenceTone } from '../content/timeline'
 
 type TimelineProps = {
@@ -41,6 +43,17 @@ export function Timeline({ entries }: TimelineProps) {
                   <li key={`${entry.year}-${i}`}>{b}</li>
                 ))}
               </ul>
+            ) : null}
+            {entry.citationIds?.length ? (
+              <p className="cited-sources">
+                Sources:{' '}
+                {entry.citationIds.map((id, i) => (
+                  <span key={id}>
+                    {i > 0 ? '; ' : null}
+                    <Link to={`/sources#cite-${id}`}>{CITATIONS[id].short}</Link>
+                  </span>
+                ))}
+              </p>
             ) : null}
           </li>
         )

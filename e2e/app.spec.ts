@@ -38,4 +38,38 @@ test.describe('St. Paul History', () => {
       page.getByRole('listitem').getByRole('link').filter({ hasText: /volstead/i }).first(),
     ).toBeVisible()
   })
+
+  test('places: map pin selects its stop and filters narrow the tour', async ({ page }) => {
+    await page.goto('/places')
+    const stops = page.locator('.tour-stops > li')
+    await expect(stops).toHaveCount(8)
+    await page.getByRole('link', { name: /^Stop 7: Lincoln Court/ }).click()
+    await expect(page.locator('#stop-lincoln-court')).toHaveClass(/is-selected/)
+    await expect(page.locator('#stop-lincoln-court')).toBeInViewport()
+    await page.getByRole('button', { name: 'Downtown walk' }).click()
+    await expect(stops).toHaveCount(5)
+    await expect(page.getByRole('link', { name: /^Stop 7:/ })).toHaveCount(0)
+  })
+
+  test('places: a source link lands on its bibliography entry', async ({ page }) => {
+    await page.goto('/places')
+    await page
+      .locator('#stop-nina-clifford')
+      .getByRole('link', { name: /Scholten/ })
+      .click()
+    await expect(page).toHaveURL(/\/sources#cite-mnopedia-nina-clifford$/)
+    await expect(page.locator('#cite-mnopedia-nina-clifford')).toBeInViewport()
+  })
+
+  test('no sideways scrolling on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    for (const path of ['/', '/places', '/timeline', '/mobsters', '/figures', '/sources']) {
+      await page.goto(path)
+      await expect(page.locator('h1').first()).toBeVisible()
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow, path).toBeLessThanOrEqual(0)
+    }
+  })
 })

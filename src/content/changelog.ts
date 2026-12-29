@@ -7,6 +7,20 @@ export type ChangelogEntry = {
 /** Substantive revisions to claims structure or bibliography. Editorial typos may be omitted. */
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-29',
+    title: 'Date corrections and a self-guided tour',
+    items: [
+      'Correction: the Edward Bremer kidnapping took place on January 17, 1934. Earlier versions of this site said 1932 on several pages, including the example newspaper search, which looked in the wrong year.',
+      'Correction: Dillinger was freed from the Lima, Ohio jail on October 12, 1933, and escaped from Crown Point, Indiana, on March 3, 1934. The timeline had described a spring 1933 escape from an Ohio jail.',
+      'Correction: the Wabasha Street Caves are on the south side of the river at 215 Wabasha Street South, not beneath West Seventh Street.',
+      'Correction: Isadore “Kid Cann” Blumenfeld’s surname was misspelled, and Homer Van Meter’s birth year is now 1905.',
+      'Added the Hamm kidnapping, the Hogan bombing, the Lincoln Court shootout, and Van Meter’s death to the timeline, with sources linked on each entry.',
+      'Rebuilt Places as a self-guided tour of eight cited stops with a sketch map, directions links, and a note on what is still standing.',
+      'Fixed links to bibliography entries, which opened the page without moving to the entry.',
+      'Added ten article-level sources to the bibliography and automated tests for dates and citations.',
+    ],
+  },
+  {
     date: '2026-04-18',
     title: 'Research-grade reference pass',
     items: [

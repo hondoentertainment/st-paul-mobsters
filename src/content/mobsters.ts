@@ -20,7 +20,7 @@ export const mobstersSections: { title: string; paragraphs: CitedParagraph[] }[]
     paragraphs: [
       {
         text:
-          'John O’Connor served as chief of police in St. Paul during the early twentieth century. According to widely repeated (though debated) accounts, O’Connor informally allowed known criminals to stay in the city if they registered with police, paid a fee, and refrained from committing crimes locally.',
+          'John O’Connor served as chief of police in St. Paul from 1900 to 1920. According to widely repeated (though debated) accounts, O’Connor informally allowed known criminals to stay in the city if they registered with police, paid a fee, and refrained from committing crimes locally.',
         citationIds: [
           'maccabee-dillinger-slept-here',
           'scholarly-mob-city-debate',
@@ -79,6 +79,23 @@ export const mobstersSections: { title: string; paragraphs: CitedParagraph[] }[]
           'contemporary-press-stpaul',
         ],
         strength: 'mixed-evidence',
+      },
+    ],
+  },
+  {
+    title: 'Two kidnappings in St. Paul',
+    paragraphs: [
+      {
+        text:
+          'On June 15, 1933, the Barker–Karpis gang kidnapped brewery president William Hamm Jr. and collected $100,000. On January 17, 1934, the same gang took banker Edward Bremer at Lexington Parkway and Goodrich Avenue and collected $200,000. Both men were released alive.',
+        citationIds: ['mnopedia-gangster-era', 'mnopedia-barker-karpis', 'fbi-barker-karpis'],
+        strength: 'scholarly-consensus',
+      },
+      {
+        text:
+          'Both victims were prominent local businessmen, which broke the understanding that visiting criminals would leave St. Paul itself alone. MNopedia dates the effective end of the arrangement to 1935, the year the St. Paul Daily News published its exposé of police corruption.',
+        citationIds: ['mnopedia-oconnor-layover', 'mnopedia-gangster-era'],
+        strength: 'scholarly-consensus',
       },
     ],
   },

@@ -39,7 +39,7 @@ export const figures: Figure[] = [
     dates: 'c. 1855–1924',
     role: 'St. Paul Chief of Police',
     stPaulConnection:
-      'Central to local lore about the informal “layover” arrangement; his tenure shapes how historians interpret police tolerance of visiting criminals.',
+      'Chief from June 1900 until his retirement in May 1920, and central to accounts of the informal “layover” arrangement; his tenure shapes how historians interpret police tolerance of visiting criminals.',
     summary:
       'O’Connor is remembered for an alleged policy: criminals could stay in St. Paul if they checked in with police and avoided local crimes. Evidence is interpretive rather than a single formal document, but his name anchors the story of St. Paul’s reputation in the early 1900s.',
     filters: ['st-paul'],
@@ -52,7 +52,7 @@ export const figures: Figure[] = [
     dates: '1903–1934',
     role: 'Bank robber; FBI “public enemy”',
     stPaulConnection:
-      'Associated with the Twin Cities area in the 1930s bank-robbery era; often discussed in tours and popular histories of Depression-era crime in Minnesota.',
+      'Rented an apartment under a false name at the Lincoln Court Apartments on South Lexington Parkway in March 1934, and shot his way out on March 31 when an FBI agent and a St. Paul detective knocked.',
     summary:
       'Dillinger’s gang robbed banks across the Midwest. His celebrity reflected media spectacle and public fascination with outlaws. He was not a St. Paul “boss”; he was a transient figure in a national crime wave that drew federal resources to Midwestern cities.',
     filters: ['dillinger', 'midwest'],
@@ -65,7 +65,7 @@ export const figures: Figure[] = [
     dates: '1907–1979',
     role: 'Kidnapper and robber; Barker–Karpis associate',
     stPaulConnection:
-      'The Barker–Karpis gang operated in several states; Minnesota and the Twin Cities appear in the wider story of Great Depression-era kidnappings and robberies.',
+      'The Barker–Karpis gang kidnapped William Hamm Jr. (June 1933) and Edward Bremer (January 1934) in St. Paul. Karpis was brought back to the city after his arrest in New Orleans on May 1, 1936, pleaded guilty in the Hamm case, and received a life sentence.',
     summary:
       'Karpis was among the last “public enemies” captured by the FBI in the 1930s. His career illustrates how interstate crime networks intersected with local police limits and federal investigation.',
     filters: ['barker', 'kidnapping'],
@@ -101,12 +101,12 @@ export const figures: Figure[] = [
   {
     id: 'bremer',
     name: 'Edward Bremer kidnapping (context)',
-    dates: '1932',
+    dates: 'January 17 – February 1934',
     role: 'Major Twin Cities kidnapping case',
     stPaulConnection:
-      'The kidnapping of St. Paul banker Edward Bremer drew intense law-enforcement attention and is often cited in accounts of Depression-era crime in Minnesota.',
+      'Banker Edward Bremer was seized on January 17, 1934, at Lexington Parkway and Goodrich Avenue in St. Paul. The Barker–Karpis gang collected a $200,000 ransom and released him in Rochester, Minnesota, about three weeks later.',
     summary:
-      'Kidnapping for ransom linked organized methods, corruption, and federal pursuit. Such cases accelerated public demand for professionalized policing and illustrated the scale of criminal enterprise in the early 1930s.',
+      'Kidnapping for ransom linked organized methods, corruption, and federal pursuit. Such cases accelerated public demand for professionalized policing and illustrated the scale of criminal enterprise in the mid-1930s. A fingerprint on a discarded gas can helped the FBI connect Arthur “Doc” Barker to the case.',
     filters: ['st-paul', 'kidnapping'],
     evidenceBasis:
       'Strong contemporaneous press trail for the event; secondary books vary—anchor timeline to newspapers and dockets.',
@@ -191,7 +191,7 @@ export const figures: Figure[] = [
   },
   {
     id: 'kid-cann',
-    name: 'Isadore “Kid Cann” Blumenfield',
+    name: 'Isadore “Kid Cann” Blumenfeld',
     dates: '1900–1981',
     role: 'Minneapolis organized-crime figure',
     stPaulConnection:
@@ -205,10 +205,10 @@ export const figures: Figure[] = [
   {
     id: 'van-meter',
     name: 'Homer Van Meter',
-    dates: '1906–1934',
+    dates: '1905–1934',
     role: 'Bank robber; Dillinger associate',
     stPaulConnection:
-      'Killed by police in St. Paul in August 1934—one of the few figures on this list whose death is directly tied to the city in standard chronologies.',
+      'Killed by police on August 23, 1934, near University Avenue and Marion Street in St. Paul—one of the few figures on this list whose death is directly tied to the city in standard chronologies.',
     summary:
       'Van Meter had moved through the same interstate circuits—trains, stolen cars, safe houses—as other Dillinger-era robbers. Biographies cluster him with that circle; confirm details in August 1934 Twin Cities press.',
     filters: ['st-paul', 'dillinger'],
@@ -247,7 +247,7 @@ export const figures: Figure[] = [
     dates: '1906–1969',
     role: 'Companion of John Dillinger; later author and lecturer',
     stPaulConnection:
-      'Her memoir-style interviews color how the public understood Dillinger’s movements; St. Paul tour narratives sometimes cite her accounts—compare with archival evidence.',
+      'She was in the Lincoln Court apartment with Dillinger during the March 31, 1934 shootout and was later tried in St. Paul’s federal courthouse. Her memoir-style interviews color how the public understood Dillinger’s movements; St. Paul tour narratives sometimes cite her accounts—compare with archival evidence.',
     summary:
       'Indicted for harboring, imprisoned, then released into obscurity until late-life interviews. Treat memory decades after events as testimony, not sole proof.',
     filters: ['dillinger'],
@@ -299,7 +299,7 @@ export const figures: Figure[] = [
     dates: '1895–1954',
     role: 'Kidnapper; federal “public enemy”',
     stPaulConnection:
-      'Kelly’s kidnapping notoriety belongs to the same early-1930s kidnapping panic as the Bremer case—national context for how St. Paul crimes were read.',
+      'Kelly’s kidnapping notoriety belongs to the same 1933–1934 kidnapping panic as the Bremer case—national context for how St. Paul crimes were read.',
     summary:
       'Captured in 1933; long prison life afterward. The “Machine Gun” nickname was partly press invention; check chronologies against indictments.',
     filters: ['kidnapping', 'midwest'],
@@ -364,11 +364,11 @@ export const figures: Figure[] = [
     dates: '1899–1939',
     role: 'Kidnapper; Barker son',
     stPaulConnection:
-      'Doc Barker’s federal trials and Alcatraz story belong to the kidnapping-ring narrative that framed how Minnesotans read crime news in the mid-1930s.',
+      'Doc Barker was tried in St. Paul’s federal courthouse in 1935 for his part in the Bremer kidnapping, after a fingerprint on a gas can tied him to the case.',
     summary:
       'Killed attempting escape from Alcatraz in 1939. Useful for tracing federal prison policy and sensational press alongside Twin Cities cases.',
     filters: ['barker', 'kidnapping'],
     evidenceBasis:
-      'Federal prison and trial records + press; Minnesota link is narrative context unless sourced.',
+      'Federal prison and trial records + press; the St. Paul trial is documented by MNopedia and the FBI.',
   },
 ]

@@ -58,7 +58,7 @@ const BASE_SEARCH_CHUNKS: SearchChunk[] = [
     path: '/exemplars',
     title: 'Research exemplars',
     text:
-      'Verification workflow Bremer kidnapping 1932 newspapers O’Connor open city police tolerance research packet',
+      'Verification workflow Bremer kidnapping 1934 newspapers O’Connor open city police tolerance research packet',
   },
   {
     id: 'changelog',
@@ -133,7 +133,7 @@ const BASE_SEARCH_CHUNKS: SearchChunk[] = [
     path: '/places',
     title: 'Places',
     text:
-      'St. Paul neighborhoods landmarks Wabasha caves Landmark Center streets geography',
+      'Self-guided walking tour map addresses directions Wabasha Street Caves Castle Royal Landmark Center Saint Paul Hotel Gleckman Green Lantern Saloon Nina Clifford Lincoln Court Apartments Dillinger shootout Homer Van Meter University Marion Bremer Lexington Goodrich razed standing',
   },
   {
     id: 'sources',
