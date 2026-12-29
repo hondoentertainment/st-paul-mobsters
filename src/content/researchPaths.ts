@@ -13,7 +13,7 @@ export type ResearchPath = {
 export const RESEARCH_PATHS: ResearchPath[] = [
   {
     id: 'bremer',
-    title: 'Edward Bremer kidnapping (1932)',
+    title: 'Edward Bremer kidnapping (1934)',
     goal:
       'Establish a dated sequence of ransom, arrest, and trial reporting rather than relying on secondary summaries alone.',
     recordTypes: [

@@ -14,7 +14,7 @@ export const homeCards: HomeCard[] = [
   {
     to: '/timeline',
     title: 'Timeline',
-    blurb: 'Era-by-era chronology: rails, capitol politics, O’Connor, Prohibition, Bremer, Dillinger, repeal, and modern heritage.',
+    blurb: 'Era-by-era chronology: rails, capitol politics, O’Connor, Prohibition, Hamm, Bremer, Dillinger, repeal, and modern heritage.',
   },
   {
     to: '/prohibition',
@@ -34,7 +34,7 @@ export const homeCards: HomeCard[] = [
   {
     to: '/places',
     title: 'Places',
-    blurb: 'Caves, federal buildings, river-and-rail geography.',
+    blurb: 'Self-guided tour: eight cited stops, a sketch map, and what is still standing.',
   },
   {
     to: '/library',

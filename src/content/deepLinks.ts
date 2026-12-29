@@ -11,10 +11,10 @@ export type DeepLink = {
 
 export const chroniclingAmericaExamples: DeepLink[] = [
   {
-    id: 'ca-mn-1932',
-    title: 'Chronicling America — Minnesota, 1932 (Bremer kidnapping window)',
+    id: 'ca-mn-1934-bremer',
+    title: 'Chronicling America — Minnesota, 1934 (Bremer kidnapping window)',
     url:
-      'https://chroniclingamerica.loc.gov/search/pages/results/?state=Minnesota&date1=1932&date2=1932&proxtext=Bremer+kidnapping&x=0&y=0',
+      'https://chroniclingamerica.loc.gov/search/pages/results/?state=Minnesota&date1=1934&date2=1934&proxtext=Bremer+kidnapping&x=0&y=0',
     note: 'Adjust keywords (Bremer, bank, ransom) and narrow by newspaper title as you refine research.',
   },
   {

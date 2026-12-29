@@ -6,11 +6,11 @@ export const exemplarsIntro = {
 
 export const exemplarSections: { title: string; paragraphs: string[] }[] = [
   {
-    title: 'Edward Bremer kidnapping (1932) — starter packet',
+    title: 'Edward Bremer kidnapping (1934) — starter packet',
     paragraphs: [
       'Goal: build a week-by-week chronology from Twin Cities dailies before relying on secondary summaries or film treatments.',
       'Repositories: Minnesota Digital Newspaper Hub first (localized spelling, police blotters); Chronicling America for wire reprints and out-of-state framing.',
-      'Search moves: anchor on “Bremer” + “kidnap” within January–February 1932; widen to “ransom” only after the first hit set is saved; note OCR variants (Bremer / Bremer’s).',
+      'Search moves: anchor on “Bremer” + “kidnap” within January–February 1934; widen to “ransom” only after the first hit set is saved; note OCR variants (Bremer / Bremer’s).',
       'Log for each fact you plan to reuse: newspaper, city, date, page or image sequence, repository URL, access date. One row per fact beats a pile of unlabeled PDFs.',
       'What would change our reading: dated grand jury or indictment images not previously digitized; a coherent police memo trail showing fee or protection schemes tied to this case specifically (not generic “corruption” language).',
     ],

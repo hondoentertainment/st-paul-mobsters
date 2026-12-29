@@ -1,3 +1,5 @@
+import type { CitationId } from './citationsRegistry'
+
 /**
  * Chronology of St. Paul, Minnesota, with emphasis on Prohibition and organized-crime context.
  * Dates are simplified where ranges matter more than a single day; verify critical facts in MNopedia,
@@ -21,6 +23,8 @@ export type TimelineEvent = {
    * How to read the entry when verifying: dated/institutional facts vs synthesis vs contested memory.
    */
   evidenceTone: TimelineEvidenceTone
+  /** Sources checked for the dates in this entry */
+  citationIds?: CitationId[]
 }
 
 export type TimelineEntry = TimelineDivider | TimelineEvent
@@ -119,13 +123,14 @@ export const timeline: TimelineEntry[] = [
   },
   {
     type: 'event',
-    year: '1900–1920s',
+    year: '1900–1920',
     title: 'John O’Connor and police politics',
-    body: 'John O’Connor served long tenures in St. Paul police leadership (chief for many years; he died in 1924). Historians associate his name with informal “layover” expectations—that certain visiting criminals could stay if they avoided local crimes—though evidence is interpretive rather than a single signed agreement.',
+    body: 'John O’Connor was appointed chief of police on June 11, 1900, retired on May 29, 1920, and died in 1924. Historians associate his name with informal “layover” expectations—that certain visiting criminals could stay if they avoided local crimes—though evidence is interpretive rather than a single signed agreement.',
     bullets: [
       'Reformers and journalists later attacked police tolerance as part of broader “open city” criticism.',
     ],
     evidenceTone: 'debated',
+    citationIds: ['mnopedia-oconnor-layover'],
   },
   {
     type: 'event',
@@ -175,6 +180,14 @@ export const timeline: TimelineEntry[] = [
   },
   {
     type: 'event',
+    year: '1928 (Dec 4)',
+    title: '“Dapper Dan” Hogan killed by a car bomb',
+    body: 'Dan Hogan, who ran the Green Lantern saloon and was widely described as the underworld’s go-between with police, was killed by a bomb in his car. The murder was never solved.',
+    evidenceTone: 'record',
+    citationIds: ['mnopedia-oconnor-layover', 'clio-green-lantern'],
+  },
+  {
+    type: 'event',
     year: '1929',
     title: 'Great Crash; Depression deepens',
     body: 'Stock market collapse worsened unemployment and bank stress. Economic desperation intersected with sensational crime coverage as Midwestern banditry drew headlines.',
@@ -186,20 +199,22 @@ export const timeline: TimelineEntry[] = [
   },
   {
     type: 'event',
-    year: '1932 (Jan)',
-    title: 'Edward Bremer kidnapping',
-    body: 'Banker Edward Bremer Jr. was kidnapped in St. Paul, a high-profile ransom case that intensified scrutiny of Twin Cities organized crime and law-enforcement capacity. Secondary accounts and FBI files feature prominently in later narratives.',
-    bullets: [
-      'Use contemporaneous newspapers for indictment and trial chronology rather than film summaries alone.',
-    ],
+    year: '1933 (May–Oct)',
+    title: 'Dillinger paroled, jailed, and freed in Ohio',
+    body: 'John Dillinger was paroled from the Indiana state prison on May 22, 1933, and began robbing banks within weeks. Arrested in September, he was held in Lima, Ohio, until associates broke him out on October 12. He was not a “St. Paul boss,” but the city later became one of his hideouts.',
     evidenceTone: 'record',
+    citationIds: ['pbs-dillinger-timeline'],
   },
   {
     type: 'event',
-    year: '1933 (Mar–Jul)',
-    title: 'Dillinger escape and Midwest rampage',
-    body: 'John Dillinger’s spring 1933 escape from an Ohio jail and subsequent bank raids made him a national celebrity of crime. He was not a “St. Paul boss,” but Twin Cities histories connect him to the wider Midwest federal manhunt covered breathlessly in the press.',
-    evidenceTone: 'synthesis',
+    year: '1933 (Jun 15)',
+    title: 'William Hamm Jr. kidnapping',
+    body: 'The Barker–Karpis gang seized brewery president William Hamm Jr. in St. Paul and released him near Wyoming, Minnesota, after a $100,000 ransom was paid. Fingerprints raised from the ransom notes by the FBI laboratory later pointed to the gang.',
+    bullets: [
+      'Accounts differ on small details: MNopedia has Hamm walking home for lunch, while the FBI page describes a summer evening.',
+    ],
+    evidenceTone: 'record',
+    citationIds: ['mnopedia-gangster-era', 'mnopedia-barker-karpis', 'fbi-barker-karpis'],
   },
   {
     type: 'event',
@@ -210,10 +225,48 @@ export const timeline: TimelineEntry[] = [
   },
   {
     type: 'event',
+    year: '1934 (Jan 17)',
+    title: 'Edward Bremer kidnapping',
+    body: 'Banker Edward Bremer was kidnapped at Lexington Parkway and Goodrich Avenue in St. Paul by the same gang. His family paid $200,000, and he was released in Rochester, Minnesota, about three weeks later. Two ransom kidnappings in seven months sharpened scrutiny of the city’s police.',
+    bullets: [
+      'Use contemporaneous newspapers for indictment and trial chronology rather than film summaries alone.',
+    ],
+    evidenceTone: 'record',
+    citationIds: ['mnopedia-gangster-era', 'mnopedia-barker-karpis', 'fbi-barker-karpis'],
+  },
+  {
+    type: 'event',
+    year: '1934 (Mar 3)',
+    title: 'Dillinger escapes Crown Point, Indiana',
+    body: 'Dillinger broke out of the Lake County jail at Crown Point. Within weeks he and Evelyn “Billie” Frechette had rented a St. Paul apartment under false names.',
+    bullets: [
+      'MNopedia’s chronology prints March 5; PBS and most other accounts give March 3.',
+    ],
+    evidenceTone: 'record',
+    citationIds: ['pbs-dillinger-timeline', 'spphs-lincoln-court'],
+  },
+  {
+    type: 'event',
+    year: '1934 (Mar 31)',
+    title: 'Shootout at the Lincoln Court Apartments',
+    body: 'An FBI agent and St. Paul detective Henry Cummings knocked at the apartment on South Lexington Parkway. Homer Van Meter and then Dillinger opened fire. Dillinger was hit in the leg, and he, Frechette, and Van Meter all got away.',
+    evidenceTone: 'record',
+    citationIds: ['mnopedia-gangster-era', 'spphs-lincoln-court'],
+  },
+  {
+    type: 'event',
     year: '1934 (Jul 22)',
     title: 'Dillinger killed in Chicago',
     body: 'Federal agents shot John Dillinger outside the Biograph Theater. His death did not end Midwestern violent crime, but it closed a chapter of headline-grabbing bank raids that had trained public attention on the FBI.',
     evidenceTone: 'record',
+  },
+  {
+    type: 'event',
+    year: '1934 (Aug 23)',
+    title: 'Homer Van Meter killed in St. Paul',
+    body: 'A month after Dillinger’s death, St. Paul police shot and killed Homer Van Meter near University Avenue and Marion Street.',
+    evidenceTone: 'record',
+    citationIds: ['visit-saint-paul-gangsters'],
   },
   {
     type: 'event',
@@ -227,10 +280,11 @@ export const timeline: TimelineEntry[] = [
   },
   {
     type: 'event',
-    year: '1934–1936',
-    title: 'Barker–Karpis aftermath',
-    body: 'Alvin Karpis and associates remained targets of federal pursuit; the Barker family’s end at Florida in 1935 became part of Bureau lore. Ma Barker’s role was later debated—some historians see FBI mythmaking at work.',
+    year: '1935–1936',
+    title: 'End of the Barker–Karpis gang',
+    body: 'Arthur “Doc” Barker was arrested in Chicago on January 8, 1935. Fred and Kate “Ma” Barker were killed at Lake Weir, Florida, on January 16. Doc Barker and others were tried in St. Paul’s federal courthouse later that year. Alvin Karpis was arrested in New Orleans on May 1, 1936, pleaded guilty in the Hamm case in St. Paul, and was sentenced to life. Ma Barker’s role was later debated; some historians see FBI mythmaking at work.',
     evidenceTone: 'debated',
+    citationIds: ['fbi-barker-karpis', 'mnopedia-gangster-era'],
   },
   {
     type: 'divider',

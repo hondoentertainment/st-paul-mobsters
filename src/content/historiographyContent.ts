@@ -52,7 +52,7 @@ export const historiographySections: { title: string; paragraphs: string[] }[] =
   {
     title: 'Bremer kidnapping and Twin Cities crime',
     paragraphs: [
-      'The 1932 kidnapping of banker Edward Bremer is a hinge event in Twin Cities crime history: it intensified scrutiny of kidnapping rings and police corruption. Secondary summaries vary in detail; newspaper runs and indictment papers anchor specifics.',
+      'The January 1934 kidnapping of banker Edward Bremer, seven months after that of brewer William Hamm Jr., is a hinge event in Twin Cities crime history: it intensified scrutiny of kidnapping rings and police corruption. Secondary summaries vary in detail; newspaper runs and indictment papers anchor specifics.',
     ],
   },
 ]

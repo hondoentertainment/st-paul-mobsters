@@ -609,6 +609,30 @@ p {
   font-size: 0.85rem;
 }
 
+@media (max-width: 640px) {
+  .claim-evidence-table thead {
+    display: none;
+  }
+
+  .claim-evidence-table tr,
+  .claim-evidence-table td {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .claim-evidence-table tr + tr {
+    border-top: 3px solid var(--color-cream-dark);
+  }
+
+  .claim-evidence-table td::before {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    content: attr(data-label);
+  }
+}
+
 .section__prose ul {
   margin: 0 0 1rem 1.25rem;
   padding: 0;
@@ -737,25 +761,195 @@ p {
   margin-bottom: 0.5rem;
 }
 
-.place-list {
-  list-style: none;
+.cited-sources {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.tour-intro {
+  max-width: var(--max-content);
+}
+
+.tour-controls,
+.tour-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tour-controls {
+  justify-content: space-between;
+  margin: 1.25rem 0;
+}
+
+.tour-controls button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tour-controls button[aria-pressed='true'] {
+  color: var(--color-paper);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.tour-controls button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.tour-map {
   margin: 0;
-  padding: 0;
 }
 
-.place-list li {
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(61, 52, 41, 0.1);
-}
-
-.place-list li:last-child {
-  border-bottom: none;
-}
-
-.place-list strong {
-  font-family: var(--font-display);
+.tour-map svg {
   display: block;
-  margin-bottom: 0.35rem;
+  width: 100%;
+  height: auto;
+  background: var(--color-cream);
+  border: 1px solid var(--color-cream-dark);
+  border-radius: var(--radius);
+}
+
+.tour-map__river {
+  fill: none;
+  stroke: #a9c0c4;
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+
+.tour-map__route {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.tour-map__label {
+  font-size: 17px;
+  font-style: italic;
+  fill: var(--color-ink-muted);
+}
+
+.tour-pin text {
+  font-size: 16px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.tour-pin__hit {
+  fill: transparent;
+}
+
+.tour-pin__dot {
+  fill: var(--color-accent);
+  stroke: var(--color-paper);
+  stroke-width: 2;
+}
+
+.tour-pin--gone .tour-pin__dot {
+  fill: #5c5347;
+}
+
+.tour-pin--street .tour-pin__dot {
+  fill: #2f5560;
+}
+
+.tour-pin.is-selected .tour-pin__dot,
+.tour-pin:hover .tour-pin__dot,
+.tour-pin:focus-visible .tour-pin__dot {
+  stroke: var(--color-gold);
+  stroke-width: 4;
+}
+
+@media (max-width: 640px) {
+  .tour-pin .tour-pin__dot {
+    r: 18px;
+  }
+
+  .tour-pin text {
+    font-size: 21px;
+  }
+
+  .tour-map__label {
+    font-size: 26px;
+  }
+}
+
+.tour-map figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.tour-map figcaption p {
+  margin: 0.25rem 0 0;
+}
+
+.tour-key {
+  display: inline-block;
+  margin-right: 1.1rem;
+}
+
+.tour-key::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.tour-key--gone::before {
+  background: #5c5347;
+}
+
+.tour-key--street::before {
+  background: #2f5560;
+}
+
+.tour-stops {
+  max-width: var(--max-content);
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-stops li {
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--color-cream-dark);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  break-inside: avoid;
+}
+
+.tour-stops li.is-selected {
+  background: var(--color-cream);
+}
+
+.tour-stops h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.tour-stops__number {
+  color: var(--color-accent);
+}
+
+.tour-stops p {
+  margin: 0.4rem 0;
+}
+
+.tour-stops__caution {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-gold);
 }
 
 .source-list {
@@ -1055,6 +1249,8 @@ code {
   .site-header,
   .site-footer,
   .site-nav,
+  .tour-controls,
+  .tour-routes,
   .skip-link {
     display: none !important;
   }
@@ -1084,4 +1280,11 @@ code {
     font-weight: normal;
     word-break: break-all;
   }
+}
+
+.site-main cite + a,
+.site-main li a,
+.footnotes-list a,
+.source-list a {
+  overflow-wrap: anywhere;
 }

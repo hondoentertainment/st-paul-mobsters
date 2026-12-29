@@ -1,10 +1,12 @@
 import { Outlet, Link } from 'react-router-dom'
 import { Nav } from './Nav'
+import { ScrollManager } from './ScrollManager'
 import { CONTENT_REVIEW } from '../content/siteMeta'
 
 export function Layout() {
   return (
     <div className="site-root">
+      <ScrollManager />
       <a
         href="#main-content"
         className="skip-link"

@@ -24,6 +24,16 @@ export type CitationId =
   | 'mnhs-immigration-overview'
   | 'burrough-public-enemies'
   | 'midwest-outlaw-networks'
+  | 'mnopedia-gangster-era'
+  | 'mnopedia-oconnor-layover'
+  | 'mnopedia-barker-karpis'
+  | 'mnopedia-nina-clifford'
+  | 'fbi-barker-karpis'
+  | 'pbs-dillinger-timeline'
+  | 'spphs-lincoln-court'
+  | 'clio-green-lantern'
+  | 'clio-saint-paul-hotel'
+  | 'visit-saint-paul-gangsters'
 
 export type CitationRecord = {
   /** Short label for footnote line */
@@ -164,7 +174,7 @@ export const CITATIONS: Record<CitationId, CitationRecord> = {
       'Read at least two scholarly treatments plus one week of contemporary press; note where they agree on evidence vs where they infer differently.',
   },
   'bremer-case-secondary': {
-    short: 'Secondary accounts of the Edward Bremer kidnapping (1932)',
+    short: 'Secondary accounts of the Edward Bremer kidnapping (1934)',
     full:
       'Kidnapping of St. Paul banker Edward Bremer is covered in Twin Cities crime histories and FBI narratives; consult contemporaneous press for indictment and trial details.',
     howToLocate:
@@ -200,6 +210,75 @@ export const CITATIONS: Record<CitationId, CitationRecord> = {
       'Historians describe roving bank- and payroll-robbery groups that used fast cars, state-line jumps, and corrupt safe houses from the Ohio Valley to the upper Mississippi. Membership shifted; newspaper “gang” labels did not always match conspiracy charges in court. St. Paul is one node in this geography, not the exclusive headquarters of a single organization.',
     howToLocate:
       'Track individuals by indictment names and FBI file numbers where published; avoid merging wire-service “gangs” with court-proven conspiracy membership.',
+  },
+  'mnopedia-gangster-era': {
+    short: 'Sharon Park, “Gangster Era in St. Paul, 1900–1936,” MNopedia',
+    full:
+      'Sharon Park, “Gangster Era in St. Paul, 1900–1936,” MNopedia, Minnesota Historical Society (first published 2015).',
+    url: 'https://www.mnhs.org/mnopedia/search/index/event/gangster-era-st-paul-1900-1936',
+    howToLocate:
+      'Use the chronology at the end of the article for dates. It gives March 5, 1934 for Dillinger’s Crown Point escape; most other sources give March 3.',
+  },
+  'mnopedia-oconnor-layover': {
+    short: 'Matt Reicher, “O’Connor Layover Agreement,” MNopedia',
+    full:
+      'Matt Reicher, “O’Connor Layover Agreement,” MNopedia, Minnesota Historical Society.',
+    url: 'https://www.mnhs.org/mnopedia/search/index/thing/oconnor-layover-agreement',
+    howToLocate:
+      'The chronology gives O’Connor’s appointment (June 11, 1900) and retirement (May 29, 1920).',
+  },
+  'mnopedia-barker-karpis': {
+    short: 'Emma Dill, “Barker–Karpis Gang,” MNopedia',
+    full: 'Emma Dill, “Barker–Karpis Gang,” MNopedia, Minnesota Historical Society.',
+    url: 'https://www.mnhs.org/mnopedia/search/index/group/barker-karpis-gang',
+    howToLocate:
+      'See the paragraphs on the Hamm and Bremer kidnappings for the intersection and ransom-delivery details.',
+  },
+  'mnopedia-nina-clifford': {
+    short: 'Alexandra Scholten, “Clifford, Nina (1851–1929),” MNopedia',
+    full:
+      'Alexandra Scholten, “Clifford, Nina (1851–1929),” MNopedia, Minnesota Historical Society.',
+    url: 'https://www.mnhs.org/mnopedia/search/index/person/clifford-nina-1851-1929',
+    howToLocate: 'Address and the 1937 demolition are in the text, photo captions, and chronology.',
+  },
+  'fbi-barker-karpis': {
+    short: 'FBI, “Barker/Karpis Gang”',
+    full:
+      'Federal Bureau of Investigation, Famous Cases: “Barker/Karpis Gang.” The agency’s own account of the Hamm and Bremer cases.',
+    url: 'https://www.fbi.gov/history/famous-cases/barker-karpis-gang',
+    howToLocate:
+      'Useful for arrest dates and fingerprint evidence; read its view of Ma Barker beside independent scholarship.',
+  },
+  'pbs-dillinger-timeline': {
+    short: 'PBS American Experience, John Dillinger timeline',
+    full: 'PBS, American Experience: Public Enemy #1, “John Dillinger Timeline.”',
+    url: 'https://www.pbs.org/wgbh/americanexperience/features/dillinger-john-dillinger-timeline',
+    howToLocate: 'Day-by-day entries for 1933 and 1934; it does not cover the St. Paul shootout.',
+  },
+  'spphs-lincoln-court': {
+    short: 'Nick Woltman, account of the Lincoln Court shootout',
+    full:
+      'Nick Woltman, St. Paul Pioneer Press article (April 1, 2016) on Dillinger’s escape from the Lincoln Court Apartments, republished by the Saint Paul Police Historical Society.',
+    url: 'https://spphs.org/history/dillinger_escape.php',
+    howToLocate: 'Gives the apartment number, the officers’ names, and the order of events.',
+  },
+  'clio-green-lantern': {
+    short: 'Clio, “The Green Lantern Saloon (1900–1934)”',
+    full: 'Clio: Your Guide to History, “The Green Lantern Saloon (1900–1934).”',
+    url: 'https://theclio.com/entry/191329',
+    howToLocate: 'Address, map position, and fate of the building. A tertiary source; check Maccabee.',
+  },
+  'clio-saint-paul-hotel': {
+    short: 'Clio, Historic St. Paul walking tour: Saint Paul Hotel',
+    full: 'Clio: Your Guide to History, Historic St. Paul Minnesota Walking Tour, “Saint Paul Hotel.”',
+    url: 'https://theclio.com/tour/1374/12',
+    howToLocate: 'Address and Gleckman’s suite number. A tertiary source; check Maccabee.',
+  },
+  'visit-saint-paul-gangsters': {
+    short: 'Visit Saint Paul, “Gangster Past”',
+    full: 'Visit Saint Paul (city visitors’ bureau), “Gangster Past.”',
+    url: 'https://visitsaintpaul.com/blog/gangster-past',
+    howToLocate: 'Names the intersection where Van Meter was killed. Written for visitors, without footnotes.',
   },
 }
 
