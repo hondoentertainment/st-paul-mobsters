@@ -61,6 +61,22 @@ test.describe('St. Paul History', () => {
     await expect(page.locator('#cite-mnopedia-nina-clifford')).toBeInViewport()
   })
 
+  test('linked entries clear the header on a phone, and a broken link still opens', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    const gap = (selector: string) =>
+      page.locator(selector).evaluate((target) => {
+        const header = document.querySelector('.site-header')!.getBoundingClientRect()
+        return Math.round(target.getBoundingClientRect().top - header.bottom)
+      })
+    await page.goto('/places')
+    await page.getByRole('link', { name: /^Stop 7: Lincoln Court/ }).click()
+    await expect.poll(() => gap('#stop-lincoln-court')).toBeGreaterThanOrEqual(0)
+    await page.goto('/sources#cite-mnopedia-nina-clifford')
+    await expect.poll(() => gap('#cite-mnopedia-nina-clifford')).toBeGreaterThanOrEqual(0)
+    await page.goto('/places#100%')
+    await expect(page.locator('#stop-nina-clifford')).toBeAttached()
+  })
+
   test('no sideways scrolling on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 })
     for (const path of ['/', '/places', '/timeline', '/mobsters', '/figures', '/sources']) {
