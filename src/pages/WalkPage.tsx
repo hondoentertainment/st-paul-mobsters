@@ -169,7 +169,7 @@ export function WalkPage() {
   /** Changes to the other part of the tour and keeps the place in this one. */
   const switchLeg = (id: StopLeg) => {
     const { other, ...current } = progress
-    update({ ...(other?.leg === id ? other : fresh(id)), other: current })
+    update({ ...(other?.leg === id ? other : fresh(id)), other: { ...current, started: false } })
   }
 
   const goTo = (target: TourStop) => {
