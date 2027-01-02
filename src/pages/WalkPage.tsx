@@ -17,18 +17,25 @@ import {
 } from '../utils/walk'
 
 const KEY = 'st-paul-walk'
-type Progress = { leg: StopLeg; stopId: string; visited: string[]; started: boolean }
+type Progress = { leg: StopLeg; stopId: string; visited: string[]; started: boolean; other?: Progress }
 
 const stopsIn = (leg: StopLeg) => tourStops.filter((s) => s.leg === leg)
 const fresh = (leg: StopLeg): Progress => ({ leg, stopId: stopsIn(leg)[0].id, visited: [], started: false })
 
+/** A saved walk, if its stops still exist. */
+function checked(saved: Progress | undefined): Progress | undefined {
+  if (!saved || !Array.isArray(saved.visited)) return undefined
+  const stops = stopsIn(saved.leg)
+  if (!stops.some((s) => s.id === saved.stopId)) return undefined
+  const visited = saved.visited.filter((id) => stops.some((s) => s.id === id))
+  return { leg: saved.leg, stopId: saved.stopId, visited, started: false }
+}
+
 function readProgress(): Progress {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '') as Progress
-    const stops = stopsIn(saved.leg)
-    if (stops.some((s) => s.id === saved.stopId) && Array.isArray(saved.visited)) {
-      return { ...saved, started: false, visited: saved.visited.filter((id) => stops.some((s) => s.id === id)) }
-    }
+    const walk = checked(saved)
+    if (walk) return { ...walk, other: checked(saved.other) }
   } catch {
     // Nothing saved yet, or storage is off.
   }
@@ -159,6 +166,12 @@ export function WalkPage() {
     }
   }
 
+  /** Changes to the other part of the tour and keeps the place in this one. */
+  const switchLeg = (id: StopLeg) => {
+    const { other, ...current } = progress
+    update({ ...(other?.leg === id ? other : fresh(id)), other: current })
+  }
+
   const goTo = (target: TourStop) => {
     narrator.stop()
     update({ ...progress, stopId: target.id })
@@ -176,17 +189,27 @@ export function WalkPage() {
   }, [arrived, finished, stop, aloud, speak])
 
   const start = (withLocation: boolean) => {
+    announced.current = null
     setFollow(withLocation)
     update({ ...progress, started: true })
     // Phones only allow speech later on if something was spoken during a tap.
     if (withLocation && aloud) speak(['Off we go.'])
   }
 
+  // The finish card replaces the stop card, so focus it once it is on the page.
+  const focusCard = useRef(false)
+  useEffect(() => {
+    if (!focusCard.current) return
+    focusCard.current = false
+    card.current?.focus()
+  }, [finished])
+
   const leave = () => {
     narrator.stop()
     const done = visited.includes(stop.id) ? visited : [...visited, stop.id]
     update({ ...progress, visited: done, stopId: next?.id ?? stop.id })
     if (next) card.current?.focus()
+    else focusCard.current = true
   }
 
   return (
@@ -207,7 +230,7 @@ export function WalkPage() {
           <div className="tour-controls">
             <div role="group" aria-label="Choose part of the tour" className="tour-filters">
               {(['walk', 'drive'] as const).map((id) => (
-                <button key={id} type="button" aria-pressed={leg === id} onClick={() => update(fresh(id))}>
+                <button key={id} type="button" aria-pressed={leg === id} onClick={() => leg !== id && switchLeg(id)}>
                   {id === 'walk' ? 'Downtown walk, five stops' : 'Farther out, three stops by car or transit'}
                 </button>
               ))}
@@ -264,10 +287,10 @@ export function WalkPage() {
                 the <Link to="/sources">sources</Link>.
               </p>
               <div className="walk-buttons">
-                <button type="button" className="walk-main" onClick={() => update(fresh(leg === 'walk' ? 'drive' : 'walk'))}>
+                <button type="button" className="walk-main" onClick={() => switchLeg(leg === 'walk' ? 'drive' : 'walk')}>
                   {leg === 'walk' ? 'See the three farther-out stops' : 'Do the downtown walk'}
                 </button>
-                <button type="button" onClick={() => update(fresh(leg))}>
+                <button type="button" onClick={() => update({ ...fresh(leg), other: progress.other })}>
                   Start again
                 </button>
               </div>
