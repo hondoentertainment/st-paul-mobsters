@@ -5,6 +5,7 @@ Vite + React + TypeScript reference site: St. Paul, Minnesota history with empha
 ## What is on the site
 
 - **Places** (`/places`): a self-guided tour of eight sites with a sketch map, directions links, print view, and sources for each stop.
+- **Walk** (`/walk`): the same tour for a phone in your hand. It follows your location, reads each stop aloud on arrival, keeps your place, and works offline (`public/sw.js`). The location is never sent anywhere.
 - **Timeline**, **Figures**, **Mobsters**, and **Prohibition**: the story, with evidence labels and links to the bibliography.
 - **Research** pages: methodology, historiography, worked examples, primary-source workflows, and a citation lookup.
 - **Search** across the site, a books and films library, and a public changelog that lists corrections.

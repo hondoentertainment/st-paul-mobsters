@@ -33,6 +33,13 @@ export function PlacesPage() {
       <h1 className="page-title">Places: a self-guided tour</h1>
       <p className="tour-intro">{tourIntro}</p>
 
+      <p>
+        <Link to="/walk" className="walk-link">
+          Walk it with your phone
+        </Link>{' '}
+        It follows your location, reads each stop aloud, and works without a signal.
+      </p>
+
       <div className="tour-controls">
         <div role="group" aria-label="Choose part of the tour" className="tour-filters">
           {FILTERS.map((f) => (

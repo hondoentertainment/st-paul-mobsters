@@ -5,6 +5,10 @@ type TourMapProps = {
   stops: TourStop[]
   selectedId: string | null
   onSelect: (id: string) => void
+  visitedIds?: string[]
+  /** Where the visitor is, when they share it. */
+  here?: { lat: number; lng: number } | null
+  hrefFor?: (stop: TourStop) => string
 }
 
 const riverPath = RIVER.map(([lat, lng], i) => {
@@ -21,11 +25,21 @@ const NUDGE: Record<string, [number, number]> = {
   'bremer-corner': [0, 16],
 }
 
-export function TourMap({ stops, selectedId, onSelect }: TourMapProps) {
+export function TourMap({
+  stops,
+  selectedId,
+  onSelect,
+  visitedIds = [],
+  here = null,
+  hrefFor = (stop) => `#stop-${stop.id}`,
+}: TourMapProps) {
   const walk = tourStops.filter((s) => s.leg === 'walk').map(pin)
   const showWalk = stops.some((s) => s.leg === 'walk')
   /** Zoom in on downtown when only the walk is shown. */
   const walkOnly = stops.every((s) => s.leg === 'walk')
+
+  const you = here && project(here.lat, here.lng)
+  const youOnMap = you && you.x > 0 && you.x < MAP_WIDTH && you.y > 0 && you.y < MAP_HEIGHT
 
   function pin(stop: TourStop) {
     const { x, y } = project(stop.lat, stop.lng)
@@ -62,9 +76,9 @@ export function TourMap({ stops, selectedId, onSelect }: TourMapProps) {
           return (
             <a
               key={stop.id}
-              href={`#stop-${stop.id}`}
-              className={`tour-pin tour-pin--${stop.status}${selectedId === stop.id ? ' is-selected' : ''}`}
-              aria-label={`Stop ${n}: ${stop.name}. ${STATUS_LABEL[stop.status]}`}
+              href={hrefFor(stop)}
+              className={`tour-pin tour-pin--${stop.status}${selectedId === stop.id ? ' is-selected' : ''}${visitedIds.includes(stop.id) ? ' is-visited' : ''}`}
+              aria-label={`Stop ${n}: ${stop.name}. ${STATUS_LABEL[stop.status]}${visitedIds.includes(stop.id) ? ', visited' : ''}`}
               onClick={() => onSelect(stop.id)}
             >
               <title>{stop.name}</title>
@@ -76,6 +90,12 @@ export function TourMap({ stops, selectedId, onSelect }: TourMapProps) {
             </a>
           )
         })}
+        {youOnMap ? (
+          <g className="tour-you" role="img" aria-label="You are about here">
+            <circle cx={you.x} cy={you.y} r="16" className="tour-you__halo" />
+            <circle cx={you.x} cy={you.y} r="8" />
+          </g>
+        ) : null}
       </svg>
       <figcaption>
         <span className="tour-key tour-key--standing">Still standing</span>

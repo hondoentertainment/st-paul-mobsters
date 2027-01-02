@@ -1293,3 +1293,110 @@ code {
 .source-list a {
   overflow-wrap: anywhere;
 }
+
+.walk-start,
+.walk-card {
+  max-width: var(--max-content);
+}
+
+.walk-card {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-cream);
+  border: 1px solid var(--color-cream-dark);
+  border-radius: var(--radius);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.walk-card:focus {
+  outline: none;
+}
+
+.walk-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.walk-count,
+.walk-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.walk-status {
+  min-height: 1.65em;
+  max-width: var(--max-content);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.walk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.walk-buttons button,
+.walk-nearer button,
+.walk-link {
+  display: inline-block;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.walk-buttons .walk-main,
+.walk-link {
+  color: var(--color-paper);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  text-decoration: none;
+}
+
+.walk-buttons button:focus-visible,
+.walk-nearer button:focus-visible,
+.walk-link:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.walk-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.walk-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-accent);
+}
+
+.tour-pin.is-visited {
+  opacity: 0.55;
+}
+
+.tour-you {
+  pointer-events: none;
+}
+
+.tour-you circle {
+  fill: #1d5fd1;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.tour-you .tour-you__halo {
+  fill: rgba(29, 95, 209, 0.25);
+  stroke: none;
+}
