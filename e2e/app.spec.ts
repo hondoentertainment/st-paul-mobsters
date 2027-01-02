@@ -79,7 +79,7 @@ test.describe('St. Paul History', () => {
 
   test('no sideways scrolling on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 })
-    for (const path of ['/', '/places', '/timeline', '/mobsters', '/figures', '/sources']) {
+    for (const path of ['/', '/places', '/walk', '/timeline', '/mobsters', '/figures', '/sources']) {
       await page.goto(path)
       await expect(page.locator('h1').first()).toBeVisible()
       const overflow = await page.evaluate(
@@ -87,5 +87,43 @@ test.describe('St. Paul History', () => {
       )
       expect(overflow, path).toBeLessThanOrEqual(0)
     }
+  })
+
+  test('walk: follows the visitor, arrives, and remembers the next stop', async ({ page, context }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({ latitude: 44.9444, longitude: -93.0995, accuracy: 10 })
+    await page.goto('/places')
+    await page.getByRole('link', { name: 'Walk it with your phone' }).click()
+    await page.getByRole('button', { name: 'Start, using my location' }).click()
+    await expect(page.getByRole('status')).toHaveText(/Landmark Center is about \d+ feet northeast of you/)
+    await context.setGeolocation({ latitude: 44.9455, longitude: -93.0972, accuracy: 10 })
+    await expect(page.getByRole('status')).toHaveText('You are here: Landmark Center.')
+    await expect(page.getByRole('img', { name: 'You are about here' })).toBeVisible()
+    await page.getByRole('button', { name: 'Done here. Next: The Saint Paul Hotel' }).click()
+    await expect(page.getByRole('heading', { name: 'The Saint Paul Hotel' })).toBeVisible()
+    await page.reload()
+    await page.getByRole('button', { name: 'Carry on without location' }).click()
+    await expect(page.getByText('Stop 2 of 5')).toBeVisible()
+    for (let i = 0; i < 4; i += 1) await page.getByRole('button', { name: /^Done/ }).click()
+    await expect(page.getByRole('heading', { name: 'That is the whole walk' })).toBeVisible()
+  })
+
+  test('walk: says so when location is blocked', async ({ page }) => {
+    await page.goto('/walk')
+    await page.getByRole('button', { name: 'Start, using my location' }).click()
+    await expect(page.getByRole('status')).toContainText('Location is blocked')
+    await expect(page.getByRole('button', { name: /^Done here/ })).toBeVisible()
+  })
+
+  test('walk: opens with no signal after one visit', async ({ page, context }) => {
+    await page.goto('/')
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.waitForFunction(async () => (await (await caches.open('st-paul-site')).keys()).length > 3)
+    await context.setOffline(true)
+    await page.goto('/walk')
+    await expect(page.getByText('The tour works without a signal')).toBeVisible()
+    await page.getByRole('button', { name: 'Start without location' }).click()
+    await expect(page.getByRole('heading', { name: 'Landmark Center' })).toBeVisible()
   })
 })

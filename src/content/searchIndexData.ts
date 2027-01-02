@@ -136,6 +136,13 @@ const BASE_SEARCH_CHUNKS: SearchChunk[] = [
       'Self-guided walking tour map addresses directions Wabasha Street Caves Castle Royal Landmark Center Saint Paul Hotel Gleckman Green Lantern Saloon Nina Clifford Lincoln Court Apartments Dillinger shootout Homer Van Meter University Marion Bremer Lexington Goodrich razed standing',
   },
   {
+    id: 'walk',
+    path: '/walk',
+    title: 'Walk the tour with your phone',
+    text:
+      'Walking tour live location GPS distance next stop read aloud audio guide offline no signal phone',
+  },
+  {
     id: 'sources',
     path: '/sources',
     title: 'Sources & bibliography',

@@ -18,6 +18,12 @@ if (!rootEl) {
   throw new Error('Missing #root element in index.html')
 }
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => console.warn('Offline copy not saved.', error))
+  })
+}
+
 createRoot(rootEl).render(
   <StrictMode>
     <ErrorBoundary>

@@ -46,6 +46,7 @@ const MobstersPage = lazy(() =>
 )
 const FiguresPage = lazy(() => import('./pages/FiguresPage').then((m) => ({ default: m.FiguresPage })))
 const PlacesPage = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesPage })))
+const WalkPage = lazy(() => import('./pages/WalkPage').then((m) => ({ default: m.WalkPage })))
 const SourcesPage = lazy(() => import('./pages/SourcesPage').then((m) => ({ default: m.SourcesPage })))
 
 function RouteFallback() {
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/mobsters" element={<MobstersPage />} />
           <Route path="/figures" element={<FiguresPage />} />
           <Route path="/places" element={<PlacesPage />} />
+          <Route path="/walk" element={<WalkPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/library" element={<ReferenceLibraryPage />} />
         </Route>

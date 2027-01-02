@@ -7,6 +7,14 @@ export type ChangelogEntry = {
 /** Substantive revisions to claims structure or bibliography. Editorial typos may be omitted. */
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2027-01-02',
+    title: 'Walk the tour with your phone',
+    items: [
+      'Added a walking mode for the tour that shows the distance to the next stop, reads each story aloud, and keeps your place.',
+      'The site is now saved on your device after the first visit, so the tour works without a signal.',
+    ],
+  },
+  {
     date: '2026-12-29',
     title: 'Date corrections and a self-guided tour',
     items: [
