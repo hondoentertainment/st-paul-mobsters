@@ -134,11 +134,12 @@ export function WalkPage() {
   const [progress, setProgress] = useState(readProgress)
   const [follow, setFollow] = useState(false)
   const [aloud, setAloud] = useState(true)
-  const fix = usePosition(progress.started && follow)
+  const walking = progress.started && progress.visited.length < stopsIn(progress.leg).length
+  const fix = usePosition(walking && follow)
   const narrator = useNarrator()
   const offline = useOfflineReady()
   const card = useRef<HTMLElement>(null)
-  useAwake(progress.started)
+  useAwake(walking)
 
   const { leg, visited, started } = progress
   const stops = stopsIn(leg)
